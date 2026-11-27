@@ -2,13 +2,13 @@
 Contributors: mrwanbg
 Tags: branches, locations, map, store locator, directory
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.5.33
+Stable tag: 2.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Manage and display branch locations on an interactive map with searchable listings, groups, custom colors, and multilingual support.
+Manage business branches with interactive maps, six display layouts, live search, filters, and CSV/XLSX import.
 
 == Description ==
 
@@ -21,17 +21,56 @@ The plugin is designed to remain lightweight and does not require a page builder
 * Branch management from the WordPress dashboard.
 * Optional groups with custom colors and a configurable default color for newly created groups.
 * Live search, city and group filters, sortable columns, result counts, reset controls, pagination, and configurable infinite-scroll loading.
-* Table, cards, list, accordion, map, and map-table layouts.
+* Table, cards, list, accordion, map, and map-table layouts, with a unified and refined frontend design across all display modes.
 * CSV and XLSX import with preview and optional update of existing branches.
 * Responsive frontend output with language-aware RTL/LTR direction and English left-to-right alignment.
 * Frontend typography and direction inherited from the active theme.
 * Interactive maps using OpenStreetMap tiles without loading third-party JavaScript or CSS libraries. Filtered map markers stay synchronized with table results, and selecting a marker highlights its matching branch.
 * Separate clickable links for multiple phone numbers, with the Call button using the primary phone number.
 * Google Maps directions link for each branch.
-* RTL support and mobile-friendly table cards.
+* RTL support and compact, clearly separated mobile table cards with improved spacing, borders, typography, and responsive controls.
+* Refined frontend visual styling with softer borders, clearer text contrast, consistent group text colors, and compact action controls.
+* Improved search and filter toolbar alignment, consistent control heights, neutral search button styling, and compact result-count text.
+* Improved Display Builder layout, preview presentation, and responsive settings organization.
+* Updated admin interface styling, including navigation, settings controls, modals, and form layouts.
 * Multi-select branches and groups, preserving selected items across admin pages; branches can be selected across all matching search/filter results.
 * Nonce and capability checks for administrative AJAX actions.
 * Coordinate and group validation.
+
+= شرح الإضافة بالعربية =
+
+إضافة مواقع الفروع من كشيدة (Kashida Branch Locator) تساعدك على إدارة فروع شركتك ومكاتبها ومتاجرها ومراكز خدماتها من لوحة تحكم ووردبريس، ثم عرضها للزوار بطريقة منظمة وسهلة الاستخدام.
+
+يمكنك إضافة الفروع يدوياً أو استيراد بياناتها من ملفات CSV وXLSX، وتنظيمها ضمن مجموعات مع تخصيص لون لكل مجموعة. وتتيح الإضافة للزوار البحث عن الفروع وتصفيتها حسب المدينة أو المجموعة، والوصول إلى بيانات الاتصال والاتجاهات.
+
+= طرق عرض الفروع =
+
+* **الجدول (Table):** عرض بيانات الفروع في جدول منظم.
+* **البطاقات (Cards):** عرض كل فرع داخل بطاقة مستقلة.
+* **القائمة (List):** عرض الفروع في قائمة رأسية.
+* **الأكورديون (Accordion):** تنظيم الفروع في أقسام قابلة للفتح والإغلاق.
+* **الخريطة (Map):** عرض مواقع الفروع على خريطة تفاعلية.
+* **الخريطة والجدول (Map + Table):** الجمع بين الخريطة وقائمة الفروع مع مزامنة التحديد بينهما.
+
+= أبرز الإمكانات =
+
+* إدارة الفروع ومجموعاتها من لوحة تحكم ووردبريس.
+* البحث المباشر والتصفية حسب المدينة أو المجموعة.
+* ترتيب النتائج وتقسيمها إلى صفحات، مع دعم التحميل اللانهائي عند تفعيله.
+* استيراد بيانات الفروع من CSV وXLSX مع معاينة البيانات قبل الاستيراد.
+* عرض أرقام الهاتف وروابط الاتصال والاتجاهات إلى الفرع.
+* دعم اتجاهي الكتابة من اليمين إلى اليسار (RTL) ومن اليسار إلى اليمين (LTR).
+* إعداد شكل العرض والحقول وأدوات البحث والتصفية من خلال Display Builder، ثم نسخ الرمز القصير وإضافته إلى أي صفحة.
+* استخدام خرائط OpenStreetMap دون الحاجة إلى مفتاح API من Google Maps.
+
+= طريقة الاستخدام باختصار =
+
+1. ثبّت الإضافة وفعّلها من لوحة تحكم ووردبريس.
+2. أضف مجموعات الفروع، ثم أضف الفروع أو استوردها من ملف CSV أو XLSX.
+3. افتح أداة Display Builder واختر طريقة العرض والحقول وخيارات البحث والتصفية.
+4. انسخ الرمز القصير الذي تنشئه الأداة، وأضفه إلى الصفحة التي تريد عرض الفروع فيها.
+
+الإضافة لا تفرض نوع خط على الواجهة الأمامية، بل ترث الخط واتجاه النص من القالب النشط. كما أنها لا تتضمن أدوات تحليل أو إعلانات أو تتبع للزوار.
 
 == Shortcodes ==
 
@@ -160,6 +199,18 @@ Yes. XLSX is supported directly. Legacy XLS files require PhpSpreadsheet on the 
 No. The plugin does not include analytics or tracking. OpenStreetMap and Google Maps are external services and are contacted only for the documented map functionality.
 
 == Changelog ==
+
+= 2.7.0 =
+* Refined all six frontend layouts (Table, Cards, List, Accordion, Map, and Map + Table) with a calmer, clearer visual hierarchy while preserving the plugin identity and theme typography inheritance.
+* Reduced excessive borders and visual separators, improved surface contrast, spacing, card boundaries, and frontend readability.
+* Updated group color presentation to use colored text instead of large filled color badges or highlighted rectangles.
+* Improved mobile table presentation with compact, individually separated branch cards and clearer branch names, group labels, and contact actions.
+* Improved search and filter toolbars with consistent control heights, a neutral gray Search button, and smaller result-count text.
+* Refined Display Builder width, layout, preview clarity, and settings organization.
+* Improved settings and admin interface controls, including button color settings and responsive form presentation.
+* Improved branch import handling and Display Builder preview consistency.
+* Improved prepared database queries, output escaping, and Plugin Check compatibility.
+* Tested successfully with WordPress 7.2 and PHP 8.6; passed WordPress Plugin Check.
 
 = 2.5.33 =
 * Added a button on the plugin Help page linking to the Kashida Branch Locator page on the Kashida website.

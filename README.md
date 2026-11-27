@@ -1,6 +1,6 @@
 # <img src="assets/screens/icon.png" alt="Kashida Branch Locator icon" width="64" align="left"> Kashida Branch Locator
 
-**Current release:** `2.5.33`
+**Current release:** `2.7.0`
 
 <p align="center">
   <img src="assets/screens/banner.png" alt="Kashida Branch Locator — Find and showcase every location" width="100%">
@@ -31,6 +31,9 @@
 - **CSV and XLSX import:** Import branch records with a preview and optional updates to existing branches.
 - **Flexible contact actions:** Display phone links and a Call button, plus a user-initiated Google Maps Directions link.
 - **Responsive and multilingual-ready:** RTL/LTR-aware output, including Arabic interfaces, with typography inherited from the active theme.
+- **Refined visual system:** Softer borders, clearer text contrast, consistent group text colors, compact mobile branch cards, and improved spacing across all layouts.
+- **Improved visitor controls:** Consistent search and filter control heights, neutral Search button styling, and compact result-count labels.
+- **Improved Display Builder and admin UI:** Clearer builder layout and previews, better-organized settings, and refined admin controls.
 - **Display Builder:** Configure the layout, fields, search, filters, sorting, pagination, map options, and actions, then generate a shortcode.
 - **Privacy-conscious operation:** No analytics, advertising, telemetry, licensing checks, or developer-server tracking.
 
@@ -142,3 +145,49 @@ The plugin itself does not include analytics, advertising, telemetry, licensing 
 ---
 
 Designed and developed by **Kashida Media Services**.
+
+
+## Compatibility
+
+- Tested successfully with WordPress 7.2.
+- Tested successfully with PHP 8.6.
+- Minimum requirements remain WordPress 5.8 and PHP 8.0.
+
+---
+
+## شرح الإضافة بالعربية
+
+**إضافة مواقع الفروع من كشيدة (Kashida Branch Locator)** تساعدك على إدارة فروع شركتك ومكاتبها ومتاجرها ومراكز خدماتها من لوحة تحكم ووردبريس، ثم عرضها للزوار بطريقة منظمة وسهلة الاستخدام.
+
+يمكنك إضافة الفروع يدوياً أو استيراد بياناتها من ملفات CSV وXLSX، وتنظيمها ضمن مجموعات مع تخصيص لون لكل مجموعة. كما تتيح الإضافة للزوار البحث عن الفروع وتصفيتها حسب المدينة أو المجموعة، والوصول إلى بيانات الاتصال والاتجاهات.
+
+### طرق عرض الفروع
+
+توفر الإضافة ستة أنماط للعرض، ويمكن اختيار النمط المناسب من أداة إعداد العرض (Display Builder):
+
+- **الجدول (Table):** عرض بيانات الفروع في جدول منظم.
+- **البطاقات (Cards):** عرض كل فرع داخل بطاقة مستقلة.
+- **القائمة (List):** عرض الفروع في قائمة رأسية.
+- **الأكورديون (Accordion):** تنظيم الفروع في أقسام قابلة للفتح والإغلاق.
+- **الخريطة (Map):** عرض مواقع الفروع على خريطة تفاعلية.
+- **الخريطة والجدول (Map + Table):** الجمع بين الخريطة وقائمة الفروع مع مزامنة التحديد بينهما.
+
+### أبرز الإمكانات
+
+- إدارة الفروع ومجموعاتها من لوحة تحكم ووردبريس.
+- البحث المباشر والتصفية حسب المدينة أو المجموعة.
+- ترتيب النتائج وتقسيمها إلى صفحات، مع دعم التحميل اللانهائي عند تفعيله.
+- استيراد بيانات الفروع من CSV وXLSX مع معاينة البيانات قبل الاستيراد.
+- عرض أرقام الهاتف وروابط الاتصال والاتجاهات إلى الفرع.
+- دعم اتجاهي الكتابة من اليمين إلى اليسار (RTL) ومن اليسار إلى اليمين (LTR).
+- إعداد شكل العرض والحقول وأدوات البحث والتصفية من خلال Display Builder، ثم نسخ الرمز القصير وإضافته إلى أي صفحة.
+- استخدام خرائط OpenStreetMap دون الحاجة إلى مفتاح API من Google Maps.
+
+### طريقة الاستخدام باختصار
+
+1. ثبّت الإضافة وفعّلها من لوحة تحكم ووردبريس.
+2. أضف مجموعات الفروع، ثم أضف الفروع أو استوردها من ملف CSV أو XLSX.
+3. افتح أداة **Display Builder** واختر طريقة العرض والحقول وخيارات البحث والتصفية.
+4. انسخ الرمز القصير الذي تنشئه الأداة، وأضفه إلى الصفحة التي تريد عرض الفروع فيها.
+
+الإضافة لا تفرض نوع خط على الواجهة الأمامية، بل ترث الخط واتجاه النص من القالب النشط. كما أنها لا تتضمن أدوات تحليل أو إعلانات أو تتبع للزوار.
