@@ -6,24 +6,7 @@ function LBL(k,d){ return labels()[k] || d; }
 function esc(v){ return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function mapsUrl(b){ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(b.latitude+','+b.longitude); }
 function splitPhoneNumbers(v){
-  var input=String(v==null?'':v), parts=[], current='';
-  for(var i=0;i<input.length;i++){
-    var ch=input.charAt(i), prev=i>0?input.charAt(i-1):'', next=i+1<input.length?input.charAt(i+1):'';
-    var separator=ch===',' || ch===';';
-    if((ch==='-' || ch==='–' || ch==='—') && prev && next && /\\s/.test(prev) && /\\s/.test(next)){
-      separator=true;
-    }
-    if(separator){
-      var item=current.trim();
-      if(item) parts.push(item);
-      current='';
-    }else{
-      current+=ch;
-    }
-  }
-  var last=current.trim();
-  if(last) parts.push(last);
-  return parts;
+  return String(v==null?'':v).split(/\s+[-–—]\s+|\s*[,;]\s*/).map(function(n){return n.trim();}).filter(Boolean);
 }
 function phone(v){
   var numbers=splitPhoneNumbers(v);

@@ -2,22 +2,16 @@
 
 ## 2.7.0
 
-- Refined all six frontend layouts with softer borders, clearer contrast, balanced spacing, and a consistent visual hierarchy.
-- Changed group color presentation to colored text rather than large filled badges or rectangles.
-- Improved compact mobile table cards with distinct boundaries and clearer branch information.
-- Standardized search and filter control heights; changed Search to a neutral gray style and reduced result-count text size.
-- Improved Display Builder width, preview clarity, and settings organization.
-- Refined admin navigation, settings controls, forms, and modal presentation.
-- Improved branch import and Display Builder preview behavior.
-- Improved SQL preparation, output escaping, and Plugin Check compatibility.
-- Tested successfully with WordPress 7.2 and PHP 8.6; passed WordPress Plugin Check.
-
-- Admin refresh: pill navigation across all plugin pages, refined headers, tables, forms and modals that follow the WordPress admin color scheme.
-- Settings: new Button Colors section (call, directions, details, website) with live preview; empty values follow the theme.
-- Settings: new Display Container section (maximum width with slider and presets, alignment) and Theme Integration toggle.
-- Shortcode: new attributes width, theme_colors, details_color; call/directions/website colors now fall back to the Settings values.
-- Single branch card now uses the website button color; Arabic translations added for all new strings.
-- Hardened theme-color detection against unexpected theme data.
+- **Admin interface:** Refined the main navigation, page headers, tables, forms, dialogs, action controls, and responsive spacing across Branches, Groups, Import, Settings, and Help.
+- **Branch and group management:** Improved selection workflows, bulk actions, data handling, and CSV/XLSX branch-import reliability.
+- **Display Builder:** Expanded the builder container and improved its responsive layout, control distribution, layout selection, live previews, and generated-shortcode area.
+- **Frontend layouts:** Refined Table, Cards, List, Accordion, Map, and Map + Table for clearer hierarchy, calmer borders, improved contrast, and more consistent spacing.
+- **Group styling:** Group colors are now applied to group-name text rather than large colored badge backgrounds, consistently across display layouts.
+- **Mobile presentation:** Improved compact branch cards, card separation, group/branch boundary handling, and small-screen table presentation.
+- **Search and filters:** Standardized search-field, select, Search, and Reset control heights; changed Search to a neutral gray style; and reduced the size and visual prominence of result-count text.
+- **Theme integration:** Preserved active-theme typography and direction support while refining focus states, action controls, and responsive behavior.
+- **Security and compatibility:** Addressed Plugin Check findings involving escaped output and prepared SQL handling.
+- **Testing:** Successfully tested in WordPress Playground with WordPress 7.2 and PHP 8.6. Minimum requirements remain WordPress 5.8 and PHP 8.0.
 
 ## 2.6.2
 

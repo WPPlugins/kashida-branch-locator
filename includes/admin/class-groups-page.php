@@ -10,6 +10,7 @@ class Groups_Page {
         $groups = Group::all();
         ?>
         <div class="wrap bl-admin-wrap">
+            <?php Header::render(); ?>
             <div class="bl-admin-page-head">
                 <div class="bl-admin-brand">
                     <div class="bl-admin-brand-logo"><img src="<?php echo esc_url( KASHIDA_BRANCH_LOCATOR_ASSETS_URL . 'images/kashida-mark.svg' ); ?>" alt="<?php esc_attr_e('Kashida Branch Locator','kashida-branch-locator'); ?>"></div>

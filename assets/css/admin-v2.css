@@ -216,3 +216,51 @@
   .bl-settings-card--group .bl-settings-field { grid-template-columns: 1fr; }
   .bl-settings-card--container .bl-settings-stack { height: auto; }
 }
+
+
+/* Unified Kashida admin header */
+.bl-kashida-header{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    min-height:82px;margin:10px 0 18px;padding:12px 20px;
+    background:#fff;border:1px solid #e1e5ea;border-radius:14px;
+    box-shadow:0 3px 12px rgba(16,24,40,.045);box-sizing:border-box
+}
+.bl-kashida-header-plugin{display:flex;align-items:center;gap:14px;min-width:0}
+.bl-kashida-header-icon{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:contain;border-radius:8px}
+.bl-kashida-header-copy{display:flex;flex-direction:column;min-width:0;gap:3px}
+.bl-kashida-header-copy strong{font-size:20px;line-height:1.25;font-weight:700;color:#30343b}
+.bl-kashida-header-copy span{font-size:12px;line-height:1.45;color:#646970}
+.bl-kashida-header-brand{display:flex;align-items:center;justify-content:flex-end;flex:0 0 auto;text-decoration:none}
+.bl-kashida-header-brand img{display:block;width:170px;height:auto;max-height:42px;object-fit:contain}
+.bl-admin-footer{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:26px 0 18px;padding:14px 10px 8px;border-top:1px solid #e1e5ea;color:#646970;font-size:12px;text-align:center}
+.bl-admin-footer-mark{display:inline-flex;align-items:center;line-height:0;margin-inline-end:2px}
+.bl-admin-footer-mark img{display:block;width:22px;height:22px}
+.bl-admin-footer a{color:#50575e;text-decoration:none;font-weight:600}
+.bl-admin-footer a:hover{color:#f05c41;text-decoration:underline}
+.bl-admin-footer-by{color:#8c8f94}
+.bl-kashida-plugin-promo{margin:18px 0 4px;padding:12px;border:1px solid #e2e4e7;border-radius:9px;background:#fff}
+.bl-kashida-plugin-promo-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:#646970;font-size:12px}
+.bl-kashida-plugin-promo-head strong{font-weight:600;color:#50545a}
+.bl-kashida-plugin-promo-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px}
+.bl-kashida-plugin-promo-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:4px;color:#50575e;text-decoration:none;font-size:12px;font-weight:400;line-height:1.4;text-align:center;min-width:0}
+.bl-kashida-plugin-promo-item img{display:block;width:48px;height:48px;object-fit:contain;border-radius:10px}
+.bl-kashida-plugin-promo-item .dashicons{font-size:40px;width:48px;height:48px;color:#8c8f94}
+.bl-kashida-plugin-promo-item:hover{color:#f05c41}
+.bl-kashida-plugin-promo-item:hover img{opacity:.88}
+@media(max-width:650px){
+ .bl-kashida-header{align-items:flex-start;padding:12px;gap:10px}
+ .bl-kashida-header-icon{width:40px;height:40px;flex-basis:40px}
+ .bl-kashida-header-copy strong{font-size:16px}
+ .bl-kashida-header-copy span{font-size:11px}
+ .bl-kashida-header-brand img{width:112px}
+ .bl-kashida-plugin-promo-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .bl-kashida-header{flex-direction:column}
+ .bl-kashida-header-brand{align-self:flex-end}
+ .bl-kashida-plugin-promo-head{align-items:flex-start;flex-direction:column;gap:3px}
+}
+
+/* The shared banner now owns plugin identity; keep page headings focused on the current screen. */
+.bl-admin-page-head .bl-admin-brand-logo,
+.bl-admin-page-head .bl-admin-eyebrow{display:none!important}

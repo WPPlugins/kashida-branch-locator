@@ -24,6 +24,7 @@ class Help_Page {
         ];
         ?>
         <div class="wrap bl-admin-wrap bl-help-wrap">
+            <?php Header::render(); ?>
             <div class="bl-help-hero">
                 <div class="bl-help-hero-main">
                     <div class="bl-help-brand-mark"><img src="<?php echo esc_url( KASHIDA_BRANCH_LOCATOR_ASSETS_URL . 'images/kashida-mark.svg' ); ?>" width="54" height="54" alt="Kashida Media Services"></div>
@@ -110,8 +111,72 @@ class Help_Page {
                 <section class="bl-help-section bl-help-compact"><h2><?php esc_html_e('Import','kashida-branch-locator'); ?></h2><p><?php esc_html_e('For XLSX or CSV, use columns such as Name, City, Address, Phone, Lat, Lng, and Group. The downloadable XLSX template contains column instructions and no sample locations. Preview the import before running it.','kashida-branch-locator'); ?></p><div class="bl-help-actions"><a class="button button-primary" href="<?php echo esc_url(admin_url('admin.php?page=kashida-branch-locator-import')); ?>"><?php esc_html_e('Open Import','kashida-branch-locator'); ?></a><a class="button" href="<?php echo esc_url(KASHIDA_BRANCH_LOCATOR_ASSETS_URL . 'samples/kashida-branch-locator-import-template.xlsx'); ?>" download><?php esc_html_e('Download sample file','kashida-branch-locator'); ?></a></div></section>
             </div>
 
+
+            <?php $this->render_kashida_plugin_promo(); ?>
+
             <?php Footer::render(); ?>
         </div>
         <?php
     }
+
+    private function render_kashida_plugin_promo(): void {
+        $cache_key = 'kashida_wporg_author_plugins_v1';
+        $plugins = get_transient($cache_key);
+        if ( false === $plugins ) {
+            $api_url = add_query_arg(array(
+                'action' => 'query_plugins',
+                'request' => array(
+                    'author' => 'mrwanbg',
+                    'per_page' => 100,
+                    'page' => 1,
+                    'fields' => array('icons' => true, 'short_description' => false, 'description' => false),
+                ),
+            ), 'https://api.wordpress.org/plugins/info/1.2/');
+            $response = wp_remote_get($api_url, array('timeout' => 5, 'redirection' => 2, 'headers' => array('Accept' => 'application/json'), 'user-agent' => 'Kashida Plugin Promo; ' . home_url('/')));
+            if ( ! is_wp_error($response) && 200 === (int) wp_remote_retrieve_response_code($response) ) {
+                $data = json_decode(wp_remote_retrieve_body($response), true);
+                $fresh = array();
+                if ( is_array($data) && ! empty($data['plugins']) && is_array($data['plugins']) ) {
+                    foreach ( $data['plugins'] as $item ) {
+                        if ( ! is_array($item) || empty($item['slug']) || empty($item['name']) ) continue;
+                        $slug = sanitize_title((string) $item['slug']);
+                        if ( ! $slug || 'kashida-branch-locator' === $slug ) continue;
+                        $icons = isset($item['icons']) && is_array($item['icons']) ? $item['icons'] : array();
+                        $icon = '';
+                        foreach ( array('2x', '1x', 'svg', 'default') as $size ) {
+                            if ( ! empty($icons[$size]) && is_string($icons[$size]) ) {
+                                $icon = esc_url_raw($icons[$size], array('https', 'http'));
+                                if ( $icon ) break;
+                            }
+                        }
+                        $fresh[$slug] = array('slug'=>$slug, 'name'=>sanitize_text_field((string)$item['name']), 'icon_url'=>$icon);
+                    }
+                }
+                if ( ! empty($fresh) ) {
+                    $plugins = array_values($fresh);
+                    set_transient($cache_key, $plugins, DAY_IN_SECONDS);
+                    set_transient($cache_key . '_stale', $plugins, 30 * DAY_IN_SECONDS);
+                }
+            }
+            if ( false === $plugins || ! is_array($plugins) ) $plugins = get_transient($cache_key . '_stale');
+        }
+        if ( ! is_array($plugins) || empty($plugins) ) return;
+        $plugins = array_values(array_filter($plugins, static function($item) {
+            return is_array($item) && ! empty($item['slug']) && 'kashida-branch-locator' !== sanitize_title((string)$item['slug']);
+        }));
+        if ( empty($plugins) ) return;
+        echo '<section class="bl-kashida-plugin-promo" aria-label="' . esc_attr__('More from Kashida','kashida-branch-locator') . '">';
+        echo '<div class="bl-kashida-plugin-promo-head"><span>' . esc_html__('Explore our plugins','kashida-branch-locator') . '</span><strong>' . esc_html__('More from Kashida','kashida-branch-locator') . '</strong></div><div class="bl-kashida-plugin-promo-list">';
+        foreach ( $plugins as $plugin ) {
+            $slug = sanitize_title((string)$plugin['slug']);
+            $name = isset($plugin['name']) ? sanitize_text_field((string)$plugin['name']) : $slug;
+            $icon = ! empty($plugin['icon_url']) ? esc_url((string)$plugin['icon_url']) : '';
+            echo '<a class="bl-kashida-plugin-promo-item" href="' . esc_url('https://wordpress.org/plugins/'.$slug.'/') . '" target="_blank" rel="noopener noreferrer">';
+            if ($icon) echo '<img src="' . esc_url($icon) . '" alt="" loading="lazy" decoding="async">';
+            else echo '<span class="dashicons dashicons-admin-plugins" aria-hidden="true"></span>';
+            echo '<span>' . esc_html($name) . '</span></a>';
+        }
+        echo '</div></section>';
+    }
+
 }

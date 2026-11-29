@@ -8,7 +8,11 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 class Admin {
     public function __construct() {
-        add_action( 'admin_menu',             [ $this, 'register_menus' ] );
+        add_action( 'admin_menu', [ $this, 'register_kashida_parent_menu' ], 5 );
+        add_action( 'admin_menu', [ $this, 'register_menus' ], 10 );
+        add_action( 'admin_menu', [ $this, 'remove_kashida_parent_submenu' ], 9999 );
+        add_action( 'admin_head', [ $this, 'style_kashida_admin_menu' ] );
+        add_action( 'admin_footer', [ $this, 'script_kashida_admin_menu' ] );
         add_action( 'admin_enqueue_scripts',  [ $this, 'enqueue_assets' ] );
         add_action( 'admin_init', [ $this, 'add_privacy_policy_content' ] );
         add_action( 'admin_init', [ $this, 'register_color_settings' ] );
@@ -26,28 +30,376 @@ class Admin {
         add_action( 'wp_ajax_kashida_branch_locator_import_run',     [ $this, 'ajax_import_run' ] );
     }
 
-    public function register_menus(): void {
+    public function register_kashida_parent_menu(): void {
+        global $admin_page_hooks;
+        if ( isset( $admin_page_hooks['kashida-dashboard'] ) ) {
+            return;
+        }
         add_menu_page(
-            __( 'Kashida Branch Locator', 'kashida-branch-locator' ),
-            __( 'Kashida Branch Locator', 'kashida-branch-locator' ),
-            'manage_options',
-            'kashida-branch-locator',
-            [ $this, 'page_branches' ],
-            'dashicons-location-alt',
-            80
+            __( 'Kashida', 'kashida-branch-locator' ),
+            __( 'Kashida', 'kashida-branch-locator' ),
+            'edit_posts',
+            'kashida-dashboard',
+            static function (): void {},
+            'none',
+            58
         );
+    }
 
+    public function page_kashida_dashboard(): void {
+        if ( ! current_user_can( 'edit_posts' ) ) {
+            return;
+        }
+        echo '<div class="wrap"><h1>' . esc_html__( 'Kashida', 'kashida-branch-locator' ) . '</h1><p>' . esc_html__( 'Access your installed Kashida plugins from the menu.', 'kashida-branch-locator' ) . '</p></div>';
+    }
+
+    public function style_kashida_admin_menu(): void {
+        $menu_icon_url = esc_url( KASHIDA_BRANCH_LOCATOR_ASSETS_URL . 'images/kashida-menu-icon.svg' );
+        ?>
+        <style>
+
+
+
+/* Render the Kashida mark in exactly one layer: the WordPress menu pseudo-element. */
+#adminmenu #toplevel_page_kashida-dashboard > a.menu-top .wp-menu-image {
+    position: relative !important;
+    display: inline-block !important;
+    box-sizing: border-box !important;
+    width: 36px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    vertical-align: top !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > a.menu-top .wp-menu-image:before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: 7px !important;
+    left: 8px !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: url("<?php echo esc_url( $menu_icon_url ); ?>") center center / 20px 20px no-repeat !important;
+    color: transparent !important;
+    font-size: 0 !important;
+    line-height: 20px !important;
+}
+body.rtl #adminmenu #toplevel_page_kashida-dashboard > a.menu-top .wp-menu-image:before {
+    left: auto !important;
+    right: 8px !important;
+}
+
+/* Plugin headings: compact, readable, and icon-aligned. */
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu {
+    box-sizing: border-box !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading {
+    position: relative !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > a.kashida-plugin-group-link {
+    display: block !important;
+    box-sizing: border-box !important;
+    min-height: 32px !important;
+    margin: 0 !important;
+    padding: 7px 34px 7px 12px !important;
+    border: 0 !important;
+    font-size: 13px !important;
+    line-height: 18px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+}
+
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > a.kashida-plugin-group-link.current,
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading.current > a.kashida-plugin-group-link {
+    background: transparent !important;
+    color: #f0f0f1 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font-weight: 600 !important;
+}
+
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > a.kashida-plugin-group-link:before {
+    display: inline-block !important;
+    box-sizing: border-box !important;
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0 8px 0 0 !important;
+    padding: 0 !important;
+    vertical-align: -4px !important;
+    background: none !important;
+    font: normal 18px/18px dashicons !important;
+    color: #c3c4c7 !important;
+    text-align: center !important;
+}
+#adminmenu li.kashida-icon-branch > a.kashida-plugin-group-link:before { content: "\f230" !important; }
+#adminmenu li.kashida-icon-colors > a.kashida-plugin-group-link:before { content: "\f309" !important; }
+#adminmenu li.kashida-icon-images > a.kashida-plugin-group-link:before { content: "\f128" !important; }
+#adminmenu li.kashida-icon-video > a.kashida-plugin-group-link:before { content: "\f234" !important; }
+#adminmenu li.kashida-icon-paint > a.kashida-plugin-group-link:before { content: "\f309" !important; }
+#adminmenu li.kashida-icon-coming > a.kashida-plugin-group-link:before { content: "\f469" !important; }
+#adminmenu li.kashida-icon-hide > a.kashida-plugin-group-link:before { content: "\f530" !important; }
+
+/* Minimal chevron button: no browser button chrome or focus rectangle at rest. */
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > button.kashida-plugin-group-toggle {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    position: absolute !important;
+    z-index: 3 !important;
+    top: 50% !important;
+    right: 6px !important;
+    transform: translateY(-50%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #a7aaad !important;
+    cursor: pointer !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > button.kashida-plugin-group-toggle:before {
+    content: "" !important;
+    display: block !important;
+    width: 6px !important;
+    height: 6px !important;
+    border-right: 1.5px solid currentColor !important;
+    border-bottom: 1.5px solid currentColor !important;
+    transform: rotate(45deg) !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading.is-expanded > button.kashida-plugin-group-toggle:before {
+    transform: rotate(225deg) !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > button.kashida-plugin-group-toggle:focus-visible {
+    outline: 1px solid #72aee6 !important;
+    outline-offset: -2px !important;
+}
+
+/* Child links retain the compact spacing from the better previous version. */
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-child > a {
+    box-sizing: border-box !important;
+    min-height: 27px !important;
+    margin: 0 !important;
+    padding: 5px 12px 5px 38px !important;
+    border: 0 !important;
+    font-size: 13px !important;
+    line-height: 17px !important;
+    white-space: nowrap !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-child[hidden] {
+    display: none !important;
+}
+
+/* Give the folded flyout enough width for full plugin names on one line. */
+body.folded #adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu {
+    width: 238px !important;
+    min-width: 238px !important;
+}
+body.folded #adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li > a {
+    white-space: nowrap !important;
+}
+body.rtl #adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > a.kashida-plugin-group-link {
+    padding: 7px 12px 7px 34px !important;
+}
+body.rtl #adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > a.kashida-plugin-group-link:before {
+    margin: 0 0 0 8px !important;
+}
+body.rtl #adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-heading > button.kashida-plugin-group-toggle {
+    right: auto !important;
+    left: 6px !important;
+}
+body.rtl #adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li.kashida-plugin-group-child > a {
+    padding: 5px 38px 5px 12px !important;
+}
+
+        
+/* Main WordPress sidebar: allow long top-level Kashida plugin names to wrap naturally. */
+#adminmenu > li[id^="toplevel_page_kashida-"]:not(#toplevel_page_kashida-dashboard) > a .wp-menu-name {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    line-height: 18px !important;
+}
+
+</style>
+        <?php
+    }
+
+    public function script_kashida_admin_menu(): void {
+        ?>
+        <script>
+(function () {
+    'use strict';
+
+    var menu = document.querySelector('#toplevel_page_kashida-dashboard > ul.wp-submenu');
+    if (!menu || menu.dataset.kashidaMenuReady === '1') return;
+    menu.dataset.kashidaMenuReady = '1';
+
+    var parentLink = document.querySelector('#toplevel_page_kashida-dashboard > a.menu-top');
+    if (parentLink) {
+        parentLink.setAttribute('href', '#kashida-menu');
+        parentLink.setAttribute('aria-haspopup', 'true');
+        parentLink.addEventListener('click', function (event) {
+            // In the expanded sidebar, Kashida is a container, not a destination.
+            // Keep WordPress' native folded/mobile menu click behavior intact.
+            if (!document.body.classList.contains('folded')) event.preventDefault();
+        });
+    }
+
+    var headingSelectors = [
+        'a[href$="page=kashida-branch-locator"]',
+        'a[href*="edit.php?post_type=kashida_color_group"]',
+        'a[href*="page=kashida-hide-my-theme"]',
+        'a[href*="kashida-video-embed"]',
+        'a[href*="page=kashida-image-optimizer"]',
+        'a[href*="page=kcsmm"]'
+    ];
+    var headings = headingSelectors.map(function (selector) {
+        return menu.querySelector(selector);
+    }).filter(Boolean);
+
+    // Fallback: identify Video Embed by its visible menu label if its URL differs.
+    var videoHeading = Array.prototype.find.call(menu.querySelectorAll('a'), function (link) {
+        return link.textContent.replace(/\\s+/g, ' ').trim().toLowerCase() === 'kashida video embed';
+    });
+    if (videoHeading && headings.indexOf(videoHeading) === -1) headings.push(videoHeading);
+
+    // Keep the shared menu heading concise while preserving the plugin's official name elsewhere.
+    headings.forEach(function (link) {
+        var href = link.getAttribute('href') || '';
+        if (href.indexOf('page=kcsmm') !== -1) {
+            link.textContent = 'Coming Soon';
+        } else if (href.indexOf('page=kashida-image-optimizer') !== -1) {
+            link.textContent = 'Image Optimizer';
+        } else if (href.indexOf('kashida-video-embed') !== -1 || link.textContent.replace(/\s+/g, ' ').trim().toLowerCase() === 'kashida video embed') {
+            link.textContent = 'Video Embed';
+        }
+    });
+
+    if (!headings.length) return;
+
+    var headingItems = headings.map(function (link) { return link.closest('li'); });
+    var groups = headings.map(function (link, index) {
+        var item = headingItems[index];
+        var children = [];
+        var next = item ? item.nextElementSibling : null;
+
+        while (next && headingItems.indexOf(next) === -1) {
+            children.push(next);
+            next = next.nextElementSibling;
+        }
+
+        var id = 'kashida-plugin-group-' + index;
+        item.classList.add('kashida-plugin-group-heading');
+        link.classList.add('kashida-plugin-group-link');
+
+        var headingText = link.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+        var headingHref = link.getAttribute('href') || '';
+        if (headingHref.indexOf('kashida-branch-locator') !== -1 || headingText.indexOf('branch locator') !== -1) {
+            item.classList.add('kashida-icon-branch');
+        } else if (headingHref.indexOf('kashida_color_group') !== -1 || headingText.indexOf('color library') !== -1) {
+            item.classList.add('kashida-icon-colors');
+        } else if (headingHref.indexOf('kashida-image-optimizer') !== -1 || headingText.indexOf('image optimizer') !== -1) {
+            item.classList.add('kashida-icon-images');
+        } else if (headingText.indexOf('video embed') !== -1) {
+            item.classList.add('kashida-icon-video');
+        } else if (headingText.indexOf('paint visualizer') !== -1) {
+            item.classList.add('kashida-icon-paint');
+        } else if (headingText.indexOf('coming soon') !== -1 || headingText.indexOf('maintenance') !== -1) {
+            item.classList.add('kashida-icon-coming');
+        } else if (headingText.indexOf('hide my theme') !== -1) {
+            item.classList.add('kashida-icon-hide');
+        }
+
+        link.setAttribute('aria-describedby', id + '-description');
+
+        var toggle = null;
+        if (children.length) {
+            toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'kashida-plugin-group-toggle';
+            toggle.setAttribute('aria-controls', id);
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', 'Toggle ' + link.textContent.trim() + ' submenu');
+            item.appendChild(toggle);
+        }
+
+        children.forEach(function (child) {
+            child.classList.add('kashida-plugin-group-child');
+            child.setAttribute('data-kashida-group', id);
+        });
+
+        return { link: link, item: item, toggle: toggle, children: children, id: id };
+    });
+
+    function setExpanded(group, expanded) {
+        if (group.toggle) group.toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        group.item.classList.toggle('is-expanded', expanded);
+        group.children.forEach(function (child) { child.hidden = !expanded; });
+    }
+
+    var active = groups.find(function (group) {
+        return group.item.classList.contains('current') ||
+            group.link.classList.contains('current') ||
+            group.children.some(function (child) {
+                return child.classList.contains('current') ||
+                    child.querySelector('.current, [aria-current="page"]') !== null;
+            });
+    });
+
+    groups.forEach(function (group) { setExpanded(group, group === active); });
+
+    groups.forEach(function (group) {
+        if (group.toggle) {
+            group.toggle.addEventListener('click', function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                var expand = group.toggle.getAttribute('aria-expanded') !== 'true';
+                groups.forEach(function (other) { setExpanded(other, other === group && expand); });
+            });
+        }
+    });
+})();
+        </script>
+        <?php
+    }
+
+    public function remove_kashida_parent_submenu(): void {
+        remove_submenu_page( 'kashida-dashboard', 'kashida-dashboard' );
+    }
+
+    public function register_menus(): void {
+        // The plugin heading is also the direct link to its first page (Branches).
         add_submenu_page(
-            'kashida-branch-locator',
-            __( 'Branches', 'kashida-branch-locator' ),
-            __( 'Branches', 'kashida-branch-locator' ),
+            'kashida-dashboard',
+            __( 'Branch Locator', 'kashida-branch-locator' ),
+            __( 'Branch Locator', 'kashida-branch-locator' ),
             'manage_options',
             'kashida-branch-locator',
             [ $this, 'page_branches' ]
         );
 
         add_submenu_page(
-            'kashida-branch-locator',
+            'kashida-dashboard',
             __( 'Groups', 'kashida-branch-locator' ),
             __( 'Groups', 'kashida-branch-locator' ),
             'manage_options',
@@ -56,7 +408,7 @@ class Admin {
         );
 
         add_submenu_page(
-            'kashida-branch-locator',
+            'kashida-dashboard',
             __( 'Import', 'kashida-branch-locator' ),
             __( 'Import', 'kashida-branch-locator' ),
             'manage_options',
@@ -65,7 +417,7 @@ class Admin {
         );
 
         add_submenu_page(
-            'kashida-branch-locator',
+            'kashida-dashboard',
             __( 'Settings', 'kashida-branch-locator' ),
             __( 'Settings', 'kashida-branch-locator' ),
             'manage_options',
@@ -74,14 +426,13 @@ class Admin {
         );
 
         add_submenu_page(
-            'kashida-branch-locator',
+            'kashida-dashboard',
             __( 'Help', 'kashida-branch-locator' ),
             __( 'Help', 'kashida-branch-locator' ),
             'manage_options',
             'kashida-branch-locator-help',
             [ $this, 'page_help' ]
         );
-
     }
 
     public function enqueue_assets( string $hook ): void {
@@ -96,7 +447,7 @@ class Admin {
 
         wp_enqueue_style( 'wp-color-picker' );
         wp_enqueue_script( 'wp-color-picker' );
-        if ( 'toplevel_page_kashida-branch-locator' === $hook || 'kashida-branch-locator_page_kashida-branch-locator-groups' === $hook ) {
+        if ( 'kashida_page_kashida-branch-locator' === $hook || 'kashida_page_kashida-branch-locator-groups' === $hook ) {
             wp_enqueue_style( 'kashida-branch-locator-frontend', KASHIDA_BRANCH_LOCATOR_ASSETS_URL . 'css/frontend.css', [], $asset_version( 'css/frontend.css' ) );
             wp_enqueue_script( 'kashida-branch-locator-frontend', KASHIDA_BRANCH_LOCATOR_ASSETS_URL . 'js/frontend.js', [ 'jquery' ], $asset_version( 'js/frontend.js' ), true );
         }
@@ -246,11 +597,11 @@ class Admin {
         if ( 0 !== strpos( $page, 'kashida-branch-locator' ) ) {
             $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
             $screen_pages = [
-                'toplevel_page_kashida-branch-locator' => 'kashida-branch-locator',
-                'kashida-branch-locator_page_kashida-branch-locator-groups' => 'kashida-branch-locator-groups',
-                'kashida-branch-locator_page_kashida-branch-locator-import' => 'kashida-branch-locator-import',
-                'kashida-branch-locator_page_kashida-branch-locator-settings' => 'kashida-branch-locator-settings',
-                'kashida-branch-locator_page_kashida-branch-locator-help' => 'kashida-branch-locator-help',
+                'kashida_page_kashida-branch-locator' => 'kashida-branch-locator',
+                'kashida_page_kashida-branch-locator-groups' => 'kashida-branch-locator-groups',
+                'kashida_page_kashida-branch-locator-import' => 'kashida-branch-locator-import',
+                'kashida_page_kashida-branch-locator-settings' => 'kashida-branch-locator-settings',
+                'kashida_page_kashida-branch-locator-help' => 'kashida-branch-locator-help',
             ];
             $page = ( $screen && isset( $screen_pages[ $screen->id ] ) ) ? $screen_pages[ $screen->id ] : '';
         }
@@ -303,6 +654,7 @@ class Admin {
         ];
         ?>
         <div class="wrap bl-admin-wrap bl-settings-wrap">
+            <?php Header::render(); ?>
             <div class="bl-admin-page-head bl-settings-page-head">
                 <div class="bl-admin-brand">
                     <div class="bl-admin-brand-logo"><img src="<?php echo esc_url( KASHIDA_BRANCH_LOCATOR_ASSETS_URL . 'images/kashida-mark.svg' ); ?>" alt="" width="46" height="46"></div>

@@ -8,6 +8,7 @@ class Import_Page {
     public function render(): void {
         ?>
         <div class="wrap bl-admin-wrap">
+            <?php Header::render(); ?>
             <h1><?php esc_html_e('Import Branches','kashida-branch-locator'); ?></h1>
             <p class="description"><?php esc_html_e('Upload an Excel (.xlsx) or CSV file. Columns: Name, City, Address, Phone, Lat, Lng, Group. Location (lat,lng) is also supported.','kashida-branch-locator'); ?></p>
             <div class="bl-import-guide"><strong><?php esc_html_e('Prepare your file','kashida-branch-locator'); ?></strong><span><?php esc_html_e('Use the template as a reference. It contains column instructions only and no sample locations.','kashida-branch-locator'); ?></span><a class="button" href="<?php echo esc_url( KASHIDA_BRANCH_LOCATOR_ASSETS_URL . 'samples/kashida-branch-locator-import-template.xlsx' ); ?>"><?php esc_html_e('Download Import Template','kashida-branch-locator'); ?></a></div>
